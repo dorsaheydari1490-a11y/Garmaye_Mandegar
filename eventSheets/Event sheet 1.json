@@ -37,8 +37,42 @@
 					"objectClass": "Azarin",
 					"sid": 867822215377221,
 					"parameters": {
-						"x": "220",
+						"x": "480",
 						"y": "900"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "فروزا",
+					"sid": 430826541335762,
+					"parameters": {
+						"animation": "\"walk\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation-speed",
+					"objectClass": "فروزا",
+					"sid": 734565210528826,
+					"parameters": {
+						"speed": "8"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "فروزا",
+					"sid": 447315656614177,
+					"parameters": {
+						"frame-number": "2"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "فروزا",
+					"sid": 781703023353494,
+					"parameters": {
+						"x": "Azarin.X - 260",
+						"y": "Azarin.Y"
 					}
 				}
 			],
@@ -64,6 +98,22 @@
 					"sid": 355649608835226,
 					"parameters": {
 						"x": "Azarin.X + 90 * dt"
+					}
+				},
+				{
+					"id": "set-x",
+					"objectClass": "فروزا",
+					"sid": 117497234702943,
+					"parameters": {
+						"x": "Azarin.X - 260"
+					}
+				},
+				{
+					"id": "set-y",
+					"objectClass": "فروزا",
+					"sid": 283779945590278,
+					"parameters": {
+						"y": "Azarin.Y"
 					}
 				}
 			],
@@ -126,6 +176,14 @@
 					"sid": 700943079842273,
 					"parameters": {
 						"x": "-80"
+					}
+				},
+				{
+					"id": "set-x",
+					"objectClass": "فروزا",
+					"sid": 127215241653996,
+					"parameters": {
+						"x": "Azarin.X - 260"
 					}
 				}
 			],

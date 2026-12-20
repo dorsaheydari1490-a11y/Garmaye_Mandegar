@@ -191,6 +191,40 @@
 					}
 				},
 				{
+					"type": "فروزا",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "walk",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 13,
+					"sid": 535621350727762,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": -40,
+						"y": 914,
+						"width": 375,
+						"height": 500,
+						"originX": 0.4934895833333333,
+						"originY": 0.9716796875,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
 					"type": "Azarin",
 					"properties": {
 						"initially-visible": true,

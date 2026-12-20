@@ -109,6 +109,14 @@
 					"id": "move-to-top",
 					"objectClass": "ماشین_تحقیقاتی",
 					"sid": 891554169240558
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "مه_دود",
+					"sid": 357851016624159,
+					"parameters": {
+						"opacity": "0"
+					}
 				}
 			],
 			"sid": 346400514172956
@@ -378,6 +386,205 @@
 				}
 			],
 			"sid": 242537831836432
+		},
+		{
+			"eventType": "comment",
+			"text": "Smoke comes out of the car while it drives"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 194302531030960,
+					"parameters": {
+						"variable": "ماشین_حرکت"
+					}
+				},
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 583072639735610,
+					"parameters": {
+						"interval-seconds": "0.1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 672118479443184,
+					"parameters": {
+						"object-to-create": "پف_دود",
+						"layer": "\"دود\"",
+						"x": "ماشین_تحقیقاتی.X - 500",
+						"y": "ماشین_تحقیقاتی.Y + 130",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-size",
+					"objectClass": "پف_دود",
+					"sid": 981156132031439,
+					"parameters": {
+						"width": "150",
+						"height": "100"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "پف_دود",
+					"sid": 948513977504091,
+					"parameters": {
+						"opacity": "72"
+					}
+				},
+				{
+					"id": "set-default-color",
+					"objectClass": "پف_دود",
+					"sid": 372777763688671,
+					"parameters": {
+						"color": "rgbEx(42, 42, 44)"
+					}
+				}
+			],
+			"sid": 250987729421499
+		},
+		{
+			"eventType": "comment",
+			"text": "Grow and fade each smoke puff"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-x",
+					"objectClass": "پف_دود",
+					"sid": 474262906006261,
+					"parameters": {
+						"comparison": 5,
+						"x-co-ordinate": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "پف_دود",
+					"sid": 271488845234101,
+					"parameters": {
+						"x": "Self.X - 45 * dt"
+					}
+				},
+				{
+					"id": "set-y",
+					"objectClass": "پف_دود",
+					"sid": 809785476347772,
+					"parameters": {
+						"y": "Self.Y - 30 * dt"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "پف_دود",
+					"sid": 988984139929674,
+					"parameters": {
+						"width": "Self.Width + 130 * dt"
+					}
+				},
+				{
+					"id": "set-height",
+					"objectClass": "پف_دود",
+					"sid": 754818409434945,
+					"parameters": {
+						"height": "Self.Height + 90 * dt"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "پف_دود",
+					"sid": 720449832818596,
+					"parameters": {
+						"opacity": "Self.Opacity - 24 * dt"
+					}
+				}
+			],
+			"sid": 445608966312885
+		},
+		{
+			"eventType": "comment",
+			"text": "Remove faded smoke puffs"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-x",
+					"objectClass": "پف_دود",
+					"sid": 423622468107711,
+					"parameters": {
+						"comparison": 5,
+						"x-co-ordinate": "0"
+					}
+				},
+				{
+					"id": "compare-opacity",
+					"objectClass": "پف_دود",
+					"sid": 467016320869481,
+					"parameters": {
+						"comparison": 3,
+						"opacity": "4"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "پف_دود",
+					"sid": 152647086761760
+				}
+			],
+			"sid": 184801894420014
+		},
+		{
+			"eventType": "comment",
+			"text": "Smoke fills the whole screen"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 797432165295525,
+					"parameters": {
+						"variable": "ماشین_حرکت"
+					}
+				},
+				{
+					"id": "compare-opacity",
+					"objectClass": "مه_دود",
+					"sid": 792993087419559,
+					"parameters": {
+						"comparison": 2,
+						"opacity": "100"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "مه_دود",
+					"sid": 448943472547762,
+					"parameters": {
+						"opacity": "min(100, Self.Opacity + 36 * dt)"
+					}
+				}
+			],
+			"sid": 212907093534950
 		},
 		{
 			"eventType": "comment",

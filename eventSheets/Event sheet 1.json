@@ -2,6 +2,36 @@
 	"name": "Event sheet 1",
 	"events": [
 		{
+			"eventType": "variable",
+			"name": "آذرین_رسید",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 407653817111264
+		},
+		{
+			"eventType": "variable",
+			"name": "فروزا_رسید",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 646568332388204
+		},
+		{
+			"eventType": "variable",
+			"name": "ماشین_حرکت",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 233196518295419
+		},
+		{
 			"eventType": "comment",
 			"text": "Start Azarin walk preview"
 		},
@@ -74,50 +104,280 @@
 						"x": "Azarin.X - 260",
 						"y": "Azarin.Y"
 					}
+				},
+				{
+					"id": "move-to-top",
+					"objectClass": "ماشین_تحقیقاتی",
+					"sid": 891554169240558
 				}
 			],
 			"sid": 346400514172956
 		},
 		{
 			"eventType": "comment",
-			"text": "Move Azarin while walk plays"
+			"text": "Walk until each reaches the car"
 		},
 		{
 			"eventType": "block",
 			"conditions": [
 				{
-					"id": "every-tick",
+					"id": "compare-boolean-eventvar",
 					"objectClass": "System",
-					"sid": 130070034115447
+					"sid": 766838726680815,
+					"parameters": {
+						"variable": "آذرین_رسید"
+					},
+					"isInverted": true
 				}
 			],
 			"actions": [
 				{
 					"id": "set-x",
 					"objectClass": "Azarin",
-					"sid": 355649608835226,
+					"sid": 505675161341171,
 					"parameters": {
 						"x": "Azarin.X + 90 * dt"
 					}
-				},
+				}
+			],
+			"sid": 970131317146209
+		},
+		{
+			"eventType": "comment",
+			"text": "Forouza keeps walking until she reaches the car"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 863123108216047,
+					"parameters": {
+						"variable": "فروزا_رسید"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
 				{
 					"id": "set-x",
 					"objectClass": "فروزا",
-					"sid": 117497234702943,
+					"sid": 463141628264218,
 					"parameters": {
-						"x": "Azarin.X - 260"
+						"x": "فروزا.X + 90 * dt"
 					}
 				},
 				{
 					"id": "set-y",
 					"objectClass": "فروزا",
-					"sid": 283779945590278,
+					"sid": 251658126817464,
 					"parameters": {
 						"y": "Azarin.Y"
 					}
 				}
 			],
-			"sid": 126319947273778
+			"sid": 175307817551384
+		},
+		{
+			"eventType": "comment",
+			"text": "Azarin walks behind the car and stops"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-x",
+					"objectClass": "Azarin",
+					"sid": 751500776707332,
+					"parameters": {
+						"comparison": 5,
+						"x-co-ordinate": "ماشین_تحقیقاتی.X - 200"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 185483689906650,
+					"parameters": {
+						"variable": "آذرین_رسید"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 957161439535539
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 474149381834505,
+					"parameters": {
+						"variable": "آذرین_رسید",
+						"value": "true"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "Azarin",
+					"sid": 607723555135799,
+					"parameters": {
+						"animation": "\"idle\"",
+						"from": "beginning"
+					}
+				}
+			],
+			"sid": 425943708367028
+		},
+		{
+			"eventType": "comment",
+			"text": "Forouza walks behind the car and stops"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-x",
+					"objectClass": "فروزا",
+					"sid": 479957677015759,
+					"parameters": {
+						"comparison": 5,
+						"x-co-ordinate": "ماشین_تحقیقاتی.X - 440"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 261418263952205,
+					"parameters": {
+						"variable": "فروزا_رسید"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 820140223397739
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 277371223972009,
+					"parameters": {
+						"variable": "فروزا_رسید",
+						"value": "true"
+					}
+				},
+				{
+					"id": "set-animation-speed",
+					"objectClass": "فروزا",
+					"sid": 595254847698227,
+					"parameters": {
+						"speed": "0"
+					}
+				}
+			],
+			"sid": 712393990337644
+		},
+		{
+			"eventType": "comment",
+			"text": "Both boarded: hide them and drive the car away"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 540606143078772,
+					"parameters": {
+						"variable": "آذرین_رسید"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 967616130469955,
+					"parameters": {
+						"variable": "فروزا_رسید"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 706302565420004
+				}
+			],
+			"actions": [
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 637697395163156,
+					"parameters": {
+						"seconds": "0.35",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "Azarin",
+					"sid": 569023509092757,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "فروزا",
+					"sid": 964531418671224,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 351963998657945,
+					"parameters": {
+						"variable": "ماشین_حرکت",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 478588583923593
+		},
+		{
+			"eventType": "comment",
+			"text": "Drive the car off to the right after they board"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 642306094979602,
+					"parameters": {
+						"variable": "ماشین_حرکت"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "ماشین_تحقیقاتی",
+					"sid": 271943183027224,
+					"parameters": {
+						"x": "ماشین_تحقیقاتی.X + 240 * dt"
+					}
+				}
+			],
+			"sid": 242537831836432
 		},
 		{
 			"eventType": "comment",
@@ -151,43 +411,6 @@
 				}
 			],
 			"sid": 469941284899675
-		},
-		{
-			"eventType": "comment",
-			"text": "Loop Azarin back when she leaves the right edge"
-		},
-		{
-			"eventType": "block",
-			"conditions": [
-				{
-					"id": "compare-x",
-					"objectClass": "Azarin",
-					"sid": 645236904313781,
-					"parameters": {
-						"comparison": 4,
-						"x-co-ordinate": "LayoutWidth + 80"
-					}
-				}
-			],
-			"actions": [
-				{
-					"id": "set-x",
-					"objectClass": "Azarin",
-					"sid": 700943079842273,
-					"parameters": {
-						"x": "-80"
-					}
-				},
-				{
-					"id": "set-x",
-					"objectClass": "فروزا",
-					"sid": 127215241653996,
-					"parameters": {
-						"x": "Azarin.X - 260"
-					}
-				}
-			],
-			"sid": 957657350543811
 		}
 	],
 	"sid": 750522959666133

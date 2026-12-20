@@ -1,0 +1,76 @@
+{
+	"name": "ابر_آبی",
+	"plugin-id": "Sprite",
+	"sid": 212895371302148,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "wrap",
+			"name": "Wrap",
+			"sid": 527384961203948
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 918,
+						"height": 600,
+						"originX": 0.49673202614379086,
+						"originY": 0.49333333333333335,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2975683,
+						"collisionPoly": {
+							"points": [
+								0.5065359477124183,
+								0.006666666666666667,
+								0.5849673202614379,
+								0.041666666666666664,
+								0.7864923747276689,
+								0.26666666666666666,
+								0.9694989106753813,
+								0.58,
+								0.9869281045751634,
+								0.7333333333333334,
+								0.9684095860566448,
+								0.7966666666666666,
+								0.8747276688453159,
+								0.9266666666666666,
+								0.6230936819172114,
+								0.96,
+								0.3093681917211329,
+								0.8933333333333333,
+								0.12418300653594772,
+								0.7933333333333333,
+								0.008714596949891068,
+								0.5216666666666666,
+								0.0392156862745098,
+								0.44666666666666666,
+								0.17973856209150327,
+								0.245
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 896193702469454,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

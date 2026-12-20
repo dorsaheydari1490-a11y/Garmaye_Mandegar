@@ -1,0 +1,58 @@
+{
+	"name": "چمن",
+	"plugin-id": "Sprite",
+	"sid": 206273174388175,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 1862,
+						"height": 354,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 239182,
+						"collisionPoly": {
+							"points": [
+								0.9683136412459721,
+								0.002824858757062147,
+								1,
+								0.12146892655367232,
+								0.9661654135338346,
+								0.9858757062146892,
+								0.009129967776584319,
+								0.980225988700565,
+								0.0053705692803437165,
+								0.05367231638418079,
+								0.045112781954887216,
+								0.031073446327683617,
+								0.11117078410311493,
+								0.011299435028248588
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 818244855752816,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

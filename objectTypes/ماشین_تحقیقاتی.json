@@ -1,0 +1,66 @@
+{
+	"name": "ماشین_تحقیقاتی",
+	"plugin-id": "Sprite",
+	"sid": 799625059836357,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 637,
+						"height": 310,
+						"originX": 0.49293563579277866,
+						"originY": 0.5048387096774194,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9785158,
+						"collisionPoly": {
+							"points": [
+								0.14756671899529042,
+								0.0064516129032258064,
+								0.5777080062794349,
+								0.02258064516129032,
+								0.6263736263736263,
+								0.06129032258064516,
+								0.9686028257456829,
+								0.5032258064516129,
+								0.9968602825745683,
+								0.7161290322580646,
+								0.9827315541601256,
+								0.8225806451612904,
+								0.8053375196232339,
+								0.9935483870967742,
+								0.14442700156985872,
+								0.9580645161290322,
+								0.0031397174254317113,
+								0.7548387096774194,
+								0.012558869701726856,
+								0.4645161290322581,
+								0.08477237048665617,
+								0.054838709677419356
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 327479999498244,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

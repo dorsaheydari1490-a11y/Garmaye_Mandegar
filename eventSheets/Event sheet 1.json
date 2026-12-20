@@ -1,0 +1,136 @@
+{
+	"name": "Event sheet 1",
+	"events": [
+		{
+			"eventType": "comment",
+			"text": "Start Azarin walk preview"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 604453165953604
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation",
+					"objectClass": "Azarin",
+					"sid": 536735246406298,
+					"parameters": {
+						"animation": "\"walk\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation-speed",
+					"objectClass": "Azarin",
+					"sid": 297360768014363,
+					"parameters": {
+						"speed": "8"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "Azarin",
+					"sid": 867822215377221,
+					"parameters": {
+						"x": "220",
+						"y": "900"
+					}
+				}
+			],
+			"sid": 346400514172956
+		},
+		{
+			"eventType": "comment",
+			"text": "Move Azarin while walk plays"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 130070034115447
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "Azarin",
+					"sid": 355649608835226,
+					"parameters": {
+						"x": "Azarin.X + 90 * dt"
+					}
+				}
+			],
+			"sid": 126319947273778
+		},
+		{
+			"eventType": "comment",
+			"text": "Drift the clouds across the sky"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 291084941285262
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "ابر_سفید",
+					"sid": 202122964308716,
+					"parameters": {
+						"x": "ابر_سفید.X +75 * dt"
+					}
+				},
+				{
+					"id": "set-x",
+					"objectClass": "ابر_آبی",
+					"sid": 722043594430975,
+					"parameters": {
+						"x": "ابر_آبی.X + 100* dt"
+					}
+				}
+			],
+			"sid": 469941284899675
+		},
+		{
+			"eventType": "comment",
+			"text": "Loop Azarin back when she leaves the right edge"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-x",
+					"objectClass": "Azarin",
+					"sid": 645236904313781,
+					"parameters": {
+						"comparison": 4,
+						"x-co-ordinate": "LayoutWidth + 80"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "Azarin",
+					"sid": 700943079842273,
+					"parameters": {
+						"x": "-80"
+					}
+				}
+			],
+			"sid": 957657350543811
+		}
+	],
+	"sid": 750522959666133
+}

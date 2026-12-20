@@ -1,0 +1,70 @@
+{
+	"name": "ابر_سفید",
+	"plugin-id": "Sprite",
+	"sid": 709375896901665,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "wrap",
+			"name": "Wrap",
+			"sid": 418273650192837
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 936,
+						"height": 634,
+						"originX": 0.4551282051282051,
+						"originY": 0.45741324921135645,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8832802,
+						"collisionPoly": {
+							"points": [
+								0.422008547008547,
+								0.0031545741324921135,
+								0.905982905982906,
+								0.501577287066246,
+								0.9273504273504274,
+								0.6088328075709779,
+								0.9198717948717948,
+								0.695583596214511,
+								0.8579059829059829,
+								0.8391167192429022,
+								0.5833333333333334,
+								0.9242902208201893,
+								0.12286324786324786,
+								0.807570977917981,
+								0.049145299145299144,
+								0.7018927444794952,
+								0.002136752136752137,
+								0.4921135646687697,
+								0.06944444444444445,
+								0.3028391167192429
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 763206979511954,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,52 @@
+{
+	"name": "درخت",
+	"plugin-id": "Sprite",
+	"sid": 522166709611111,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 1026,
+						"height": 1470,
+						"originX": 0.5,
+						"originY": 0.48299319727891155,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8343058,
+						"collisionPoly": {
+							"points": [
+								0.48050682261208577,
+								0.0380952380952381,
+								0.6140350877192983,
+								0.9394557823129251,
+								0.5087719298245614,
+								0.9496598639455782,
+								0.391812865497076,
+								0.9306122448979591
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 543900137505537,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

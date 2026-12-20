@@ -1,5 +1,5 @@
 {
-	"name": "Layout 1",
+	"name": "چیدمان_1",
 	"layers": [
 		{
 			"name": "پس زمینه",
@@ -225,7 +225,7 @@
 					}
 				},
 				{
-					"type": "Azarin",
+					"type": "آذرین",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "walk",
@@ -324,7 +324,7 @@
 			"global": false
 		},
 		{
-			"name": "Layer 0",
+			"name": "زمین",
 			"overriden": 0,
 			"subLayers": [],
 			"instances": [
@@ -686,5 +686,5 @@
 	"vpX": 0.5,
 	"vpY": 0.5,
 	"projection": "perspective",
-	"eventSheet": "Event sheet 1"
+	"eventSheet": "برگه_رویداد_1"
 }

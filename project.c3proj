@@ -24,7 +24,7 @@
 	"uniqueId": "09qadvkyod8",
 	"objectTypes": {
 		"items": [
-			"Azarin",
+			"آذرین",
 			"فروزا",
 			"کوه_ها_پس_زمینه",
 			"چمن",
@@ -38,7 +38,7 @@
 		],
 		"subfolders": []
 	},
-	"functionsName": "Functions",
+	"functionsName": "توابع",
 	"autosaveData": null,
 	"containers": [],
 	"families": {
@@ -47,13 +47,13 @@
 	},
 	"layouts": {
 		"items": [
-			"Layout 1"
+			"چیدمان_1"
 		],
 		"subfolders": []
 	},
 	"eventSheets": {
 		"items": [
-			"Event sheet 1"
+			"برگه_رویداد_1"
 		],
 		"subfolders": []
 	},
@@ -166,7 +166,7 @@
 		"subfolders": []
 	},
 	"properties": {
-		"description": "",
+		"description": "داستان گرمای ماندگار",
 		"version": "1.0.0.0",
 		"autoIncrementVersion": false,
 		"author": "",
@@ -225,5 +225,5 @@
 	},
 	"viewportWidth": 1920,
 	"viewportHeight": 1080,
-	"firstLayout": "Layout 1"
+	"firstLayout": "چیدمان_1"
 }

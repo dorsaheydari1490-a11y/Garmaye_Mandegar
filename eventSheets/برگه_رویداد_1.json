@@ -1,5 +1,5 @@
 {
-	"name": "Event sheet 1",
+	"name": "برگه_رویداد_1",
 	"events": [
 		{
 			"eventType": "variable",
@@ -33,7 +33,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Start Azarin walk preview"
+			"text": "شروع راه رفتن آذرین"
 		},
 		{
 			"eventType": "block",
@@ -47,7 +47,7 @@
 			"actions": [
 				{
 					"id": "set-animation",
-					"objectClass": "Azarin",
+					"objectClass": "آذرین",
 					"sid": 536735246406298,
 					"parameters": {
 						"animation": "\"walk\"",
@@ -56,7 +56,7 @@
 				},
 				{
 					"id": "set-animation-speed",
-					"objectClass": "Azarin",
+					"objectClass": "آذرین",
 					"sid": 297360768014363,
 					"parameters": {
 						"speed": "8"
@@ -64,7 +64,7 @@
 				},
 				{
 					"id": "set-position",
-					"objectClass": "Azarin",
+					"objectClass": "آذرین",
 					"sid": 867822215377221,
 					"parameters": {
 						"x": "480",
@@ -101,8 +101,8 @@
 					"objectClass": "فروزا",
 					"sid": 781703023353494,
 					"parameters": {
-						"x": "Azarin.X - 260",
-						"y": "Azarin.Y"
+						"x": "آذرین.X - 260",
+						"y": "آذرین.Y"
 					}
 				},
 				{
@@ -123,7 +123,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Walk until each reaches the car"
+			"text": "راه رفتن تا رسیدن به ماشین"
 		},
 		{
 			"eventType": "block",
@@ -141,10 +141,10 @@
 			"actions": [
 				{
 					"id": "set-x",
-					"objectClass": "Azarin",
+					"objectClass": "آذرین",
 					"sid": 505675161341171,
 					"parameters": {
-						"x": "Azarin.X + 90 * dt"
+						"x": "آذرین.X + 90 * dt"
 					}
 				}
 			],
@@ -152,7 +152,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Forouza keeps walking until she reaches the car"
+			"text": "فروزا تا رسیدن به ماشین راه می‌رود"
 		},
 		{
 			"eventType": "block",
@@ -181,7 +181,7 @@
 					"objectClass": "فروزا",
 					"sid": 251658126817464,
 					"parameters": {
-						"y": "Azarin.Y"
+						"y": "آذرین.Y"
 					}
 				}
 			],
@@ -189,14 +189,14 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Azarin walks behind the car and stops"
+			"text": "آذرین پشت ماشین می‌رسد و می‌ایستد"
 		},
 		{
 			"eventType": "block",
 			"conditions": [
 				{
 					"id": "compare-x",
-					"objectClass": "Azarin",
+					"objectClass": "آذرین",
 					"sid": 751500776707332,
 					"parameters": {
 						"comparison": 5,
@@ -230,7 +230,7 @@
 				},
 				{
 					"id": "set-animation",
-					"objectClass": "Azarin",
+					"objectClass": "آذرین",
 					"sid": 607723555135799,
 					"parameters": {
 						"animation": "\"idle\"",
@@ -242,7 +242,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Forouza walks behind the car and stops"
+			"text": "فروزا پشت ماشین می‌رسد و می‌ایستد"
 		},
 		{
 			"eventType": "block",
@@ -294,7 +294,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Both boarded: hide them and drive the car away"
+			"text": "هر دو سوار شدند؛ مخفی می‌شوند و ماشین حرکت می‌کند"
 		},
 		{
 			"eventType": "block",
@@ -333,7 +333,7 @@
 				},
 				{
 					"id": "set-visible",
-					"objectClass": "Azarin",
+					"objectClass": "آذرین",
 					"sid": 569023509092757,
 					"parameters": {
 						"visibility": "invisible"
@@ -361,7 +361,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Drive the car off to the right after they board"
+			"text": "بعد از سوار شدن، ماشین به سمت راست می‌رود"
 		},
 		{
 			"eventType": "block",
@@ -389,7 +389,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Smoke comes out of the car while it drives"
+			"text": "هنگام حرکت ماشین دود بیرون می‌آید"
 		},
 		{
 			"eventType": "block",
@@ -455,7 +455,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Grow and fade each smoke puff"
+			"text": "هر پف دود بزرگ و محو می‌شود"
 		},
 		{
 			"eventType": "block",
@@ -516,7 +516,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Remove faded smoke puffs"
+			"text": "پف‌های محو دود حذف می‌شوند"
 		},
 		{
 			"eventType": "block",
@@ -551,7 +551,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Smoke fills the whole screen"
+			"text": "دود کل صفحه را می‌گیرد"
 		},
 		{
 			"eventType": "block",
@@ -588,7 +588,7 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "Drift the clouds across the sky"
+			"text": "ابرها در آسمان حرکت می‌کنند"
 		},
 		{
 			"eventType": "block",

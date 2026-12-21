@@ -1,6 +1,6 @@
 {
 	"projectFormatVersion": 1,
-	"savedWithRelease": 51500,
+	"savedWithRelease": 51502,
 	"name": "گرمای ماندگار",
 	"runtime": "c3",
 	"useWorker": "auto",
@@ -34,7 +34,9 @@
 			"ابر_آبی",
 			"ابر_سفید",
 			"پف_دود",
-			"مه_دود"
+			"مه_دود",
+			"پس_زمینه_برفی",
+			"چمن_برفی"
 		],
 		"subfolders": []
 	},
@@ -47,15 +49,15 @@
 	},
 	"layouts": {
 		"items": [
-			"ایونت شیت شروع داستان",
-			"Layout 1"
+			"شروع داستان",
+			"ادامه داستان"
 		],
 		"subfolders": []
 	},
 	"eventSheets": {
 		"items": [
-			"برگه_رویداد_1",
-			"Event sheet 1"
+			"ایونت شیت شروع داستان",
+			"ایونت شیت ادامه داستان"
 		],
 		"subfolders": []
 	},
@@ -227,5 +229,5 @@
 	},
 	"viewportWidth": 1920,
 	"viewportHeight": 1080,
-	"firstLayout": "ایونت شیت شروع داستان"
+	"firstLayout": "شروع داستان"
 }

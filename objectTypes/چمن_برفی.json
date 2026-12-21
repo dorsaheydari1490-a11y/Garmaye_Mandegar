@@ -1,0 +1,58 @@
+{
+	"name": "چمن_برفی",
+	"plugin-id": "Sprite",
+	"sid": 495863377952710,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 1770,
+						"height": 458,
+						"originX": 0.4966101694915254,
+						"originY": 0.5393013100436681,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8900866,
+						"collisionPoly": {
+							"points": [
+								0.9649717514124294,
+								0.006550218340611353,
+								0.9988700564971752,
+								0.12445414847161572,
+								0.9779661016949153,
+								0.980349344978166,
+								0.007344632768361582,
+								0.9541484716157205,
+								0.007344632768361582,
+								0.06331877729257641,
+								0.04632768361581921,
+								0.03711790393013101,
+								0.11129943502824859,
+								0.017467248908296942
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 276356431142440,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

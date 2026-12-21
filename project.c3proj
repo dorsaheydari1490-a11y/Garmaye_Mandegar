@@ -47,13 +47,15 @@
 	},
 	"layouts": {
 		"items": [
-			"چیدمان_1"
+			"ایونت شیت شروع داستان",
+			"Layout 1"
 		],
 		"subfolders": []
 	},
 	"eventSheets": {
 		"items": [
-			"برگه_رویداد_1"
+			"برگه_رویداد_1",
+			"Event sheet 1"
 		],
 		"subfolders": []
 	},
@@ -225,5 +227,5 @@
 	},
 	"viewportWidth": 1920,
 	"viewportHeight": 1080,
-	"firstLayout": "چیدمان_1"
+	"firstLayout": "ایونت شیت شروع داستان"
 }

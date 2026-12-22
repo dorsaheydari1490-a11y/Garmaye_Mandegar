@@ -14,5 +14,29 @@
   "sid": 994355464174236,
   "stamp": "752de55de051",
   "verified": "2026-12-22"
+ },
+ {
+  "fact": "After Azarin and Forouza both reach X 2100 on layout ادامه داستان, fog covers the screen and the game goes to layout رسیدن به کمپ.",
+  "sheet": "ایونت شیت ادامه داستان",
+  "kind": "event",
+  "sid": 283587404466536,
+  "stamp": "2e1e069ecfa6",
+  "verified": "2026-12-22"
+ },
+ {
+  "fact": "On layout رسیدن به کمپ, Azarin and Forouza walk in from the left and stop beside the closed camp door, Azarin near X 800.",
+  "sheet": "ایونت شیت رسیدن به کمپ",
+  "kind": "event",
+  "sid": 186714450619199,
+  "stamp": "cbf1cc285270",
+  "verified": "2026-12-22"
+ },
+ {
+  "fact": "On layout رسیدن به کمپ, after both arrive the camp door animation باز plays to the open frame, then they walk into the doorway and disappear.",
+  "sheet": "ایونت شیت رسیدن به کمپ",
+  "kind": "event",
+  "sid": 592031758694031,
+  "stamp": "352c77c903ed",
+  "verified": "2026-12-22"
  }
 ]

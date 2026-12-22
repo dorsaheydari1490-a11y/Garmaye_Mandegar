@@ -1,0 +1,87 @@
+{
+  "viewport": [1280, 720],
+  "steps": [
+    {
+      "js": "if (runtime.layout.name !== 'ادامه داستان') runtime.goToLayout('ادامه داستان'); return runtime.layout.name;"
+    },
+    {
+      "wait": 0.25
+    },
+    {
+      "until": "runtime.layout.name === 'ادامه داستان'",
+      "timeout": 8
+    },
+    {
+      "until": "runtime.globalVars.ماشین_پارک === true",
+      "timeout": 14
+    },
+    {
+      "until": "runtime.objects.آذرین.getFirstInstance().x >= 2100 && runtime.objects.فروزا.getFirstInstance().x >= 2100",
+      "timeout": 28
+    },
+    {
+      "until": "runtime.globalVars.رفتن_به_کمپ === true && runtime.objects.مه_دود.getFirstInstance().opacity > 0.95",
+      "timeout": 8
+    },
+    {
+      "shot": "continue-fog-to-camp"
+    },
+    {
+      "until": "runtime.layout.name === 'رسیدن به کمپ'",
+      "timeout": 6
+    },
+    {
+      "wait": 0.15
+    },
+    {
+      "state": ["مه_دود", "Sprite"]
+    },
+    {
+      "shot": "camp-fog-start"
+    },
+    {
+      "until": "runtime.globalVars.راه_افتادند === true && runtime.objects.آذرین.getFirstInstance().isVisible && runtime.objects.آذرین.getFirstInstance().x > 220",
+      "timeout": 10
+    },
+    {
+      "shot": "camp-walk-in"
+    },
+    {
+      "until": "runtime.globalVars.کمپ_آذرین_رسید === true && runtime.globalVars.کمپ_فروزا_رسید === true",
+      "timeout": 16
+    },
+    {
+      "shot": "arrived-at-door"
+    },
+    {
+      "until": "runtime.objects.Sprite.getFirstInstance().animationName === 'باز' && runtime.objects.Sprite.getFirstInstance().animationFrame === 1",
+      "timeout": 4
+    },
+    {
+      "wait": 0.25
+    },
+    {
+      "js": "const s = runtime.objects.Sprite.getFirstInstance(); const a = runtime.objects.آذرین.getFirstInstance(); return {anim:s.animationName, frame:s.animationFrame, azX:a.x, doorVisible:a.x < 860};"
+    },
+    {
+      "shot": "door-open"
+    },
+    {
+      "until": "runtime.globalVars.وارد_شدند === true && runtime.objects.آذرین.getFirstInstance().x >= 960 && runtime.objects.آذرین.getFirstInstance().opacity < 0.55",
+      "timeout": 8
+    },
+    {
+      "shot": "entering-camp"
+    },
+    {
+      "until": "!runtime.objects.آذرین.getFirstInstance().isVisible && !runtime.objects.فروزا.getFirstInstance().isVisible",
+      "timeout": 8
+    },
+    {
+      "js": "const s = runtime.objects.Sprite.getFirstInstance(); return {layout:runtime.layout.name, anim:s.animationName, azVisible:runtime.objects.آذرین.getFirstInstance().isVisible, fzVisible:runtime.objects.فروزا.getFirstInstance().isVisible};"
+    },
+    {
+      "shot": "inside-camp"
+    }
+  ]
+}

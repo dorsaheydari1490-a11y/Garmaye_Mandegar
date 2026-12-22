@@ -52,6 +52,16 @@
 			"sid": 163594296836211
 		},
 		{
+			"eventType": "variable",
+			"name": "رفتن_به_کمپ",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 342066579450031
+		},
+		{
 			"eventType": "comment",
 			"text": "شروع لایوت با مه طوسی و ماشین بیرون از صفحه"
 		},
@@ -784,6 +794,155 @@
 				}
 			],
 			"sid": 815569028077815
+		},
+		{
+			"eventType": "comment",
+			"text": "وقتی هر دو به آخر مسیر رسیدند مه صفحه را می‌پوشاند"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 685436157707990,
+					"parameters": {
+						"variable": "پیاده_شدند"
+					}
+				},
+				{
+					"id": "compare-x",
+					"objectClass": "آذرین",
+					"sid": 271246984167865,
+					"parameters": {
+						"comparison": 5,
+						"x-co-ordinate": "2100"
+					}
+				},
+				{
+					"id": "compare-x",
+					"objectClass": "فروزا",
+					"sid": 532617637111763,
+					"parameters": {
+						"comparison": 5,
+						"x-co-ordinate": "2100"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 285566908187014
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 781795951284907,
+					"parameters": {
+						"variable": "رفتن_به_کمپ",
+						"value": "true"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 369814725036918,
+					"parameters": {
+						"variable": "مه_محو",
+						"value": "false"
+					}
+				}
+			],
+			"sid": 283587404466536
+		},
+		{
+			"eventType": "comment",
+			"text": "مه طوسی کل صفحه را می‌گیرد تا به لایوت کمپ برویم"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 640618950191088,
+					"parameters": {
+						"variable": "رفتن_به_کمپ"
+					}
+				},
+				{
+					"id": "compare-opacity",
+					"objectClass": "مه_دود",
+					"sid": 886289244536553,
+					"parameters": {
+						"comparison": 2,
+						"opacity": "100"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "مه_دود",
+					"sid": 583261325976839,
+					"parameters": {
+						"opacity": "min(100, Self.Opacity + 36 * dt)"
+					}
+				}
+			],
+			"sid": 211543746094094
+		},
+		{
+			"eventType": "comment",
+			"text": "وقتی مه خاکستری کل صفحه را گرفت به لایوت رسیدن به کمپ برو"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 792336831628151,
+					"parameters": {
+						"variable": "رفتن_به_کمپ"
+					}
+				},
+				{
+					"id": "compare-opacity",
+					"objectClass": "مه_دود",
+					"sid": 925441680254108,
+					"parameters": {
+						"comparison": 5,
+						"opacity": "100"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 838851011884470
+				}
+			],
+			"actions": [
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 829443307090429,
+					"parameters": {
+						"seconds": "0.7",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 636136331781209,
+					"parameters": {
+						"layout": "رسیدن به کمپ"
+					}
+				}
+			],
+			"sid": 401634980927061
 		}
 	],
 	"sid": 123959268101913

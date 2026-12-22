@@ -1,5 +1,949 @@
 {
 	"name": "ایونت شیت رسیدن به کمپ",
-	"events": [],
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "کمپ_مه_محو",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 234877295660248
+		},
+		{
+			"eventType": "variable",
+			"name": "راه_افتادند",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 190639840769583
+		},
+		{
+			"eventType": "variable",
+			"name": "کمپ_آذرین_رسید",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 629898081332481
+		},
+		{
+			"eventType": "variable",
+			"name": "کمپ_فروزا_رسید",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 887760887040469
+		},
+		{
+			"eventType": "variable",
+			"name": "در_باز",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 530197788645702
+		},
+		{
+			"eventType": "variable",
+			"name": "وارد_شدند",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 573475803649503
+		},
+		{
+			"eventType": "comment",
+			"text": "شروع لایوت کمپ با مه طوسی و در بسته"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 721819211173930
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 903142869705142,
+					"parameters": {
+						"variable": "کمپ_مه_محو",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 814253970816254,
+					"parameters": {
+						"variable": "راه_افتادند",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 725364081927365,
+					"parameters": {
+						"variable": "کمپ_آذرین_رسید",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 636475192038476,
+					"parameters": {
+						"variable": "کمپ_فروزا_رسید",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 547586203149587,
+					"parameters": {
+						"variable": "در_باز",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 458697314250698,
+					"parameters": {
+						"variable": "وارد_شدند",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "مه_دود",
+					"sid": 176966001676720,
+					"parameters": {
+						"opacity": "100"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "Sprite",
+					"sid": 286337296656116,
+					"parameters": {
+						"animation": "\"Animation 1\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "آذرین",
+					"sid": 154842500022388,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "فروزا",
+					"sid": 666778971956803,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "آذرین",
+					"sid": 438404447793149,
+					"parameters": {
+						"x": "-80",
+						"y": "955"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "فروزا",
+					"sid": 687934582453608,
+					"parameters": {
+						"x": "-340",
+						"y": "955"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 956609367335665,
+					"parameters": {
+						"seconds": "0.7",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 828679800265069,
+					"parameters": {
+						"variable": "کمپ_مه_محو",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 931310672092044
+		},
+		{
+			"eventType": "comment",
+			"text": "مه طوسی محو می‌شود تا ایستگاه پیدا شود"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-opacity",
+					"objectClass": "مه_دود",
+					"sid": 623589694827793,
+					"parameters": {
+						"comparison": 4,
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 911817987573396,
+					"parameters": {
+						"variable": "کمپ_مه_محو"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "مه_دود",
+					"sid": 144998757917435,
+					"parameters": {
+						"opacity": "max(0, Self.Opacity - 34 * dt)"
+					}
+				}
+			],
+			"sid": 665865771738482
+		},
+		{
+			"eventType": "comment",
+			"text": "بعد از کنار رفتن مه آذرین و فروزا از چپ به سمت کمپ راه می‌افتند"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 912207234782770,
+					"parameters": {
+						"variable": "کمپ_مه_محو"
+					}
+				},
+				{
+					"id": "compare-opacity",
+					"objectClass": "مه_دود",
+					"sid": 655764572419876,
+					"parameters": {
+						"comparison": 3,
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 606810442886259
+				}
+			],
+			"actions": [
+				{
+					"id": "set-mirrored",
+					"objectClass": "آذرین",
+					"sid": 547133847166837,
+					"parameters": {
+						"state": "not-mirrored"
+					}
+				},
+				{
+					"id": "set-mirrored",
+					"objectClass": "فروزا",
+					"sid": 260712441180358,
+					"parameters": {
+						"state": "not-mirrored"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "آذرین",
+					"sid": 523140459276852,
+					"parameters": {
+						"animation": "\"walk\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation-speed",
+					"objectClass": "آذرین",
+					"sid": 608681310313111,
+					"parameters": {
+						"speed": "8"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "فروزا",
+					"sid": 205378689115876,
+					"parameters": {
+						"animation": "\"walk\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation-speed",
+					"objectClass": "فروزا",
+					"sid": 840680810692817,
+					"parameters": {
+						"speed": "8"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "فروزا",
+					"sid": 577737862624354,
+					"parameters": {
+						"frame-number": "2"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "آذرین",
+					"sid": 844605981548965,
+					"parameters": {
+						"opacity": "100"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "فروزا",
+					"sid": 525911231608301,
+					"parameters": {
+						"opacity": "100"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "آذرین",
+					"sid": 332584374854913,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "فروزا",
+					"sid": 459531119087011,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 408873161958306,
+					"parameters": {
+						"variable": "راه_افتادند",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 331016180549001
+		},
+		{
+			"eventType": "comment",
+			"text": "آذرین تا جلوی در کمپ راه می‌رود"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 304498445097509,
+					"parameters": {
+						"variable": "راه_افتادند"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 251349546525322,
+					"parameters": {
+						"variable": "کمپ_آذرین_رسید"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 331774618550936,
+					"parameters": {
+						"variable": "وارد_شدند"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "آذرین",
+					"sid": 200851565591056,
+					"parameters": {
+						"x": "آذرین.X + 90 * dt"
+					}
+				}
+			],
+			"sid": 874418030231168
+		},
+		{
+			"eventType": "comment",
+			"text": "فروزا با فاصله پشت آذرین به سمت کمپ می‌آید"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 957779439043485,
+					"parameters": {
+						"variable": "راه_افتادند"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 631806206188030,
+					"parameters": {
+						"variable": "کمپ_فروزا_رسید"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 516699696539165,
+					"parameters": {
+						"variable": "وارد_شدند"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "فروزا",
+					"sid": 986048506769422,
+					"parameters": {
+						"x": "آذرین.X - 260"
+					}
+				},
+				{
+					"id": "set-y",
+					"objectClass": "فروزا",
+					"sid": 679924845790774,
+					"parameters": {
+						"y": "آذرین.Y"
+					}
+				}
+			],
+			"sid": 398197943217772
+		},
+		{
+			"eventType": "comment",
+			"text": "آذرین جلوی در کمپ می‌ایستد"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-x",
+					"objectClass": "آذرین",
+					"sid": 183167290522822,
+					"parameters": {
+						"comparison": 5,
+						"x-co-ordinate": "800"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 595220164635926,
+					"parameters": {
+						"variable": "کمپ_آذرین_رسید"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 454707674865135
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 497238275327700,
+					"parameters": {
+						"variable": "کمپ_آذرین_رسید",
+						"value": "true"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "آذرین",
+					"sid": 410561038351226,
+					"parameters": {
+						"animation": "\"idle\"",
+						"from": "beginning"
+					}
+				}
+			],
+			"sid": 186714450619199
+		},
+		{
+			"eventType": "comment",
+			"text": "فروزا پشت آذرین جلوی کمپ می‌ایستد"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 894715338979829,
+					"parameters": {
+						"variable": "کمپ_آذرین_رسید"
+					}
+				},
+				{
+					"id": "compare-x",
+					"objectClass": "فروزا",
+					"sid": 180205578580855,
+					"parameters": {
+						"comparison": 5,
+						"x-co-ordinate": "540"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 923394322090566,
+					"parameters": {
+						"variable": "کمپ_فروزا_رسید"
+					},
+					"isInverted": true
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 180243125032150
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 251478963014582,
+					"parameters": {
+						"variable": "کمپ_فروزا_رسید",
+						"value": "true"
+					}
+				},
+				{
+					"id": "set-animation-speed",
+					"objectClass": "فروزا",
+					"sid": 367819204856173,
+					"parameters": {
+						"speed": "0"
+					}
+				}
+			],
+			"sid": 492817365048291
+		},
+		{
+			"eventType": "comment",
+			"text": "وقتی هر دو رسیدند در کمپ باز می‌شود"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 618294750362841,
+					"parameters": {
+						"variable": "کمپ_آذرین_رسید"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 729384651027364,
+					"parameters": {
+						"variable": "کمپ_فروزا_رسید"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 836475192038475
+				}
+			],
+			"actions": [
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 947586203149586,
+					"parameters": {
+						"seconds": "0.35",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "Sprite",
+					"sid": 158697314250697,
+					"parameters": {
+						"animation": "\"باز\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation-speed",
+					"objectClass": "Sprite",
+					"sid": 269708425361708,
+					"parameters": {
+						"speed": "5"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 370819536472819,
+					"parameters": {
+						"seconds": "0.55",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 481920647583920,
+					"parameters": {
+						"variable": "در_باز",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 592031758694031
+		},
+		{
+			"eventType": "comment",
+			"text": "بعد از باز شدن در هر دو به سمت داخل کمپ راه می‌روند"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 603142869705142,
+					"parameters": {
+						"variable": "در_باز"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 714253970816253
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation",
+					"objectClass": "آذرین",
+					"sid": 825364081927364,
+					"parameters": {
+						"animation": "\"walk\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation-speed",
+					"objectClass": "آذرین",
+					"sid": 936475192038475,
+					"parameters": {
+						"speed": "8"
+					}
+				},
+				{
+					"id": "set-animation-speed",
+					"objectClass": "فروزا",
+					"sid": 147586203149586,
+					"parameters": {
+						"speed": "8"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 258697314250697,
+					"parameters": {
+						"variable": "وارد_شدند",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 369708425361708
+		},
+		{
+			"eventType": "comment",
+			"text": "آذرین از در باز وارد کمپ می‌شود و ناپدید می‌شود"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 470819536472819,
+					"parameters": {
+						"variable": "وارد_شدند"
+					}
+				},
+				{
+					"id": "is-visible",
+					"objectClass": "آذرین",
+					"sid": 581920647583920,
+					"parameters": {}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "آذرین",
+					"sid": 692031758694031,
+					"parameters": {
+						"x": "آذرین.X + 90 * dt"
+					}
+				}
+			],
+			"sid": 814253970816253
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 418273650192838,
+					"parameters": {
+						"variable": "وارد_شدند"
+					}
+				},
+				{
+					"id": "compare-x",
+					"objectClass": "آذرین",
+					"sid": 529384761203948,
+					"parameters": {
+						"comparison": 5,
+						"x-co-ordinate": "960"
+					}
+				},
+				{
+					"id": "is-visible",
+					"objectClass": "آذرین",
+					"sid": 630495872314059,
+					"parameters": {}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "آذرین",
+					"sid": 703142869705142,
+					"parameters": {
+						"opacity": "max(0, Self.Opacity - 90 * dt)"
+					}
+				}
+			],
+			"sid": 741506983425160
+		},
+		{
+			"eventType": "comment",
+			"text": "فروزا هم از در باز وارد کمپ می‌شود"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 925364081927364,
+					"parameters": {
+						"variable": "وارد_شدند"
+					}
+				},
+				{
+					"id": "is-visible",
+					"objectClass": "فروزا",
+					"sid": 136475192038475,
+					"parameters": {}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "فروزا",
+					"sid": 247586203149586,
+					"parameters": {
+						"x": "فروزا.X + 90 * dt"
+					}
+				},
+				{
+					"id": "set-y",
+					"objectClass": "فروزا",
+					"sid": 358697314250697,
+					"parameters": {
+						"y": "955"
+					}
+				}
+			],
+			"sid": 469708425361708
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 570819536472819,
+					"parameters": {
+						"variable": "وارد_شدند"
+					}
+				},
+				{
+					"id": "compare-x",
+					"objectClass": "فروزا",
+					"sid": 681920647583920,
+					"parameters": {
+						"comparison": 5,
+						"x-co-ordinate": "960"
+					}
+				},
+				{
+					"id": "is-visible",
+					"objectClass": "فروزا",
+					"sid": 792031758694031,
+					"parameters": {}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "فروزا",
+					"sid": 803142869705142,
+					"parameters": {
+						"opacity": "max(0, Self.Opacity - 90 * dt)"
+					}
+				}
+			],
+			"sid": 914253970816253
+		},
+		{
+			"eventType": "comment",
+			"text": "وقتی داخل شدند دیگر دیده نمی‌شوند"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-opacity",
+					"objectClass": "آذرین",
+					"sid": 125364081927364,
+					"parameters": {
+						"comparison": 3,
+						"opacity": "4"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 236475192038475,
+					"parameters": {
+						"variable": "وارد_شدند"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "آذرین",
+					"sid": 347586203149586,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 458697314250697
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-opacity",
+					"objectClass": "فروزا",
+					"sid": 569708425361708,
+					"parameters": {
+						"comparison": 3,
+						"opacity": "4"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 670819536472819,
+					"parameters": {
+						"variable": "وارد_شدند"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-visible",
+					"objectClass": "فروزا",
+					"sid": 781920647583920,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 892031758694031
+		}
+	],
 	"sid": 107237319952377
 }

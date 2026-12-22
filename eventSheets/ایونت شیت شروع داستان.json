@@ -588,6 +588,57 @@
 		},
 		{
 			"eventType": "comment",
+			"text": "وقتی مه خاکستری کل صفحه را گرفت به لایوت ادامه داستان برو"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 861732275394854,
+					"parameters": {
+						"variable": "ماشین_حرکت"
+					}
+				},
+				{
+					"id": "compare-opacity",
+					"objectClass": "مه_دود",
+					"sid": 115888578950429,
+					"parameters": {
+						"comparison": 5,
+						"opacity": "100"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 774632259625070
+				}
+			],
+			"actions": [
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 927485347960445,
+					"parameters": {
+						"seconds": "0.7",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 925239115913164,
+					"parameters": {
+						"layout": "ادامه داستان"
+					}
+				}
+			],
+			"sid": 624459221081980
+		},
+		{
+			"eventType": "comment",
 			"text": "ابرها در آسمان حرکت می‌کنند"
 		},
 		{

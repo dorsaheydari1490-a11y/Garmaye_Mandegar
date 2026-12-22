@@ -1,0 +1,65 @@
+{
+  "viewport": [1280, 720],
+  "steps": [
+    {
+      "wait": 0.4
+    },
+    {
+      "js": "if (runtime.layout.name !== 'ادامه داستان') runtime.goToLayout('ادامه داستان'); return runtime.layout.name;"
+    },
+    {
+      "until": "runtime.layout.name === 'ادامه داستان'",
+      "timeout": 8
+    },
+    {
+      "until": "runtime.globalVars.ماشین_پارک === true",
+      "timeout": 12
+    },
+    {
+      "js": "const c = runtime.objects.ماشین_تحقیقاتی.getFirstInstance(); return {x:c.x, left:c.getBoundingBox().left, right:c.getBoundingBox().right};"
+    },
+    {
+      "shot": "car-parked-body-just-visible"
+    },
+    {
+      "until": "runtime.globalVars.خروج_عقب === true",
+      "timeout": 3
+    },
+    {
+      "js": "const a = runtime.objects.آذرین.getFirstInstance(); const f = runtime.objects.فروزا.getFirstInstance(); return {azarin:{x:a.x, vis:a.isVisible, layer:a.layer.name, mirrored:a.isMirrored}, foruza:{x:f.x, vis:f.isVisible, layer:f.layer.name, mirrored:f.isMirrored}};"
+    },
+    {
+      "shot": "hidden-behind-body"
+    },
+    {
+      "until": "runtime.objects.آذرین.getFirstInstance().x > runtime.objects.ماشین_تحقیقاتی.getFirstInstance().getBoundingBox().right - 80 && runtime.globalVars.خروج_عقب === true",
+      "timeout": 6
+    },
+    {
+      "js": "const a = runtime.objects.آذرین.getFirstInstance(); const c = runtime.objects.ماشین_تحقیقاتی.getFirstInstance(); return {azarinX:a.x, carRight:c.getBoundingBox().right, layer:a.layer.name};"
+    },
+    {
+      "shot": "emerging-right-from-behind"
+    },
+    {
+      "until": "runtime.globalVars.پیاده_شدند === true && runtime.objects.آذرین.getFirstInstance().x > 1300",
+      "timeout": 8
+    },
+    {
+      "js": "const a = runtime.objects.آذرین.getFirstInstance(); const f = runtime.objects.فروزا.getFirstInstance(); return {azarin:{x:a.x, anim:a.animationName, speed:a.animationSpeed, layer:a.layer.name}, foruza:{x:f.x, anim:f.animationName, speed:f.animationSpeed, layer:f.layer.name}};"
+    },
+    {
+      "shot": "walking-right-past-car"
+    },
+    {
+      "until": "runtime.objects.آذرین.getFirstInstance().x > 1920 && runtime.objects.فروزا.getFirstInstance().x > 1660",
+      "timeout": 16
+    },
+    {
+      "js": "const a = runtime.objects.آذرین.getFirstInstance(); const f = runtime.objects.فروزا.getFirstInstance(); return {azarinX:a.x, foruzaX:f.x};"
+    },
+    {
+      "shot": "reached-end-of-path"
+    }
+  ]
+}

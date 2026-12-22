@@ -1,0 +1,87 @@
+{
+  "viewport": [1280, 720],
+  "steps": [
+    {
+      "js": "if (runtime.layout.name !== 'ادامه داستان') runtime.goToLayout('ادامه داستان'); return runtime.layout.name;"
+    },
+    {
+      "until": "runtime.layout.name === 'ادامه داستان'",
+      "timeout": 8
+    },
+    {
+      "wait": 0.2
+    },
+    {
+      "until": "runtime.globalVars.ماشین_پارک === true",
+      "timeout": 14
+    },
+    {
+      "until": "runtime.globalVars.خروج_عقب === true && runtime.objects.آذرین.getFirstInstance().isVisible && runtime.objects.فروزا.getFirstInstance().isVisible",
+      "timeout": 4
+    },
+    {
+      "js": "const a = runtime.objects.آذرین.getFirstInstance(); const f = runtime.objects.فروزا.getFirstInstance(); const c = runtime.objects.ماشین_تحقیقاتی.getFirstInstance(); vars.spawn = {azarinX:a.x, foruzaX:f.x, carRight:c.getBoundingBox().right, hidden:a.getBoundingBox().right <= c.getBoundingBox().right + 8 && f.getBoundingBox().left >= c.getBoundingBox().left - 8}; return vars.spawn;"
+    },
+    {
+      "until": "vars.spawn.azarinX < 900 && vars.spawn.foruzaX < 650 && vars.spawn.hidden === true",
+      "timeout": 2
+    },
+    {
+      "shot": "appear-further-back"
+    },
+    {
+      "js": [
+        "const az = () => runtime.objects.آذرین.getFirstInstance();",
+        "const fz = () => runtime.objects.فروزا.getFirstInstance();",
+        "const sample = async (seconds) => {",
+        "  const t0 = runtime.gameTime, a0 = az().x, f0 = fz().x;",
+        "  await wait(seconds);",
+        "  const dt = Math.max(0.001, runtime.gameTime - t0);",
+        "  return {azarin:(az().x-a0)/dt, foruza:(fz().x-f0)/dt, gap:az().x-fz().x};",
+        "};",
+        "vars.start = await sample(0.45);",
+        "const untilWalked = runtime.gameTime + 8;",
+        "while (!runtime.globalVars.پیاده_شدند && runtime.gameTime < untilWalked) await wait(0.05);",
+        "await wait(0.2);",
+        "vars.path = await sample(0.6);",
+        "return {start:vars.start, path:vars.path};"
+      ]
+    },
+    {
+      "until": "Math.abs(vars.start.azarin - 90) < 8 && Math.abs(vars.start.foruza - 90) < 8 && Math.abs(vars.path.azarin - 90) < 8 && Math.abs(vars.path.foruza - 90) < 8 && Math.abs(vars.path.gap - 260) < 4",
+      "timeout": 2
+    },
+    {
+      "shot": "steady-walk-past-car"
+    },
+    {
+      "until": "runtime.objects.آذرین.getFirstInstance().x >= 2100",
+      "timeout": 16
+    },
+    {
+      "js": [
+        "const fz = () => runtime.objects.فروزا.getFirstInstance();",
+        "const az = () => runtime.objects.آذرین.getFirstInstance();",
+        "vars.afterAzarinStop = {azarinX:az().x, foruzaX:fz().x};",
+        "await wait(0.5);",
+        "vars.afterAzarinStop.foruzaLater = fz().x;",
+        "vars.afterAzarinStop.moved = vars.afterAzarinStop.foruzaLater - vars.afterAzarinStop.foruzaX;",
+        "return vars.afterAzarinStop;"
+      ]
+    },
+    {
+      "until": "vars.afterAzarinStop.moved > 30 && runtime.objects.فروزا.getFirstInstance().x > 1900",
+      "timeout": 8
+    },
+    {
+      "until": "runtime.objects.فروزا.getFirstInstance().x >= 2100",
+      "timeout": 8
+    },
+    {
+      "js": "const a = runtime.objects.آذرین.getFirstInstance(); const f = runtime.objects.فروزا.getFirstInstance(); return {azarinX:a.x, foruzaX:f.x};"
+    },
+    {
+      "shot": "both-reached-end"
+    }
+  ]
+}

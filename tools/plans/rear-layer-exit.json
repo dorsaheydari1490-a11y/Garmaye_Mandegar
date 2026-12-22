@@ -1,0 +1,59 @@
+{
+  "viewport": [1280, 720],
+  "steps": [
+    {
+      "js": "if (runtime.layout.name !== 'ادامه داستان') runtime.goToLayout('ادامه داستان'); return runtime.layout.name;"
+    },
+    {
+      "wait": 0.2
+    },
+    {
+      "until": "runtime.layout.name === 'ادامه داستان'",
+      "timeout": 8
+    },
+    {
+      "until": "runtime.globalVars.ماشین_پارک === true",
+      "timeout": 14
+    },
+    {
+      "js": "const c = runtime.objects.ماشین_تحقیقاتی.getFirstInstance(); return {left:c.getBoundingBox().left, right:c.getBoundingBox().right};"
+    },
+    {
+      "shot": "car-parked"
+    },
+    {
+      "until": "runtime.globalVars.خروج_عقب === true && runtime.objects.آذرین.getFirstInstance().layer.name === 'پیاده_شدن' && runtime.objects.آذرین.getFirstInstance().x > runtime.objects.ماشین_تحقیقاتی.getFirstInstance().getBoundingBox().right - 200",
+      "timeout": 5
+    },
+    {
+      "shot": "appear-behind-body"
+    },
+    {
+      "until": "runtime.globalVars.پیاده_شدند === true",
+      "timeout": 5
+    },
+    {
+      "js": "const a = runtime.objects.آذرین.getFirstInstance(); const f = runtime.objects.فروزا.getFirstInstance(); return {azarin:{x:a.x, layer:a.layer.name, mirrored:a.isMirrored}, foruza:{x:f.x, left:f.getBoundingBox().left, layer:f.layer.name, mirrored:f.isMirrored}};"
+    },
+    {
+      "shot": "walking-right"
+    },
+    {
+      "until": "runtime.objects.آذرین.getFirstInstance().x > 1500 && runtime.objects.آذرین.getFirstInstance().x - runtime.objects.فروزا.getFirstInstance().x >= 250",
+      "timeout": 12
+    },
+    {
+      "js": "const a = runtime.objects.آذرین.getFirstInstance(); const f = runtime.objects.فروزا.getFirstInstance(); return {gap:a.x-f.x, azarinX:a.x, foruzaX:f.x, layers:[a.layer.name, f.layer.name]};"
+    },
+    {
+      "shot": "walking-past-car"
+    },
+    {
+      "until": "runtime.objects.آذرین.getFirstInstance().x > 1900 && runtime.objects.فروزا.getFirstInstance().x > 1640",
+      "timeout": 16
+    },
+    {
+      "shot": "end-of-path"
+    }
+  ]
+}

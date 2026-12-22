@@ -1,0 +1,18 @@
+[
+ {
+  "fact": "In layout ادامه داستان the car parks when BBoxLeft reaches 6, then Azarin and Forouza start on layer پیاده_شدن behind the car body and walk right.",
+  "sheet": "ایونت شیت ادامه داستان",
+  "kind": "event",
+  "sid": 520667390121080,
+  "stamp": "e550330c163e",
+  "verified": "2026-12-22"
+ },
+ {
+  "fact": "In layout ادامه داستان, after the car parks, Azarin and Forouza appear further back behind the body, both walk right at 90 px/s with a gap of 260, and Forouza keeps walking after Azarin reaches 2100 until she also reaches 2100.",
+  "sheet": "ایونت شیت ادامه داستان",
+  "kind": "event",
+  "sid": 994355464174236,
+  "stamp": "752de55de051",
+  "verified": "2026-12-22"
+ }
+]

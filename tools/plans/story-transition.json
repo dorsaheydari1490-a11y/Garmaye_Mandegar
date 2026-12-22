@@ -1,0 +1,55 @@
+{
+  "viewport": [1280, 720],
+  "steps": [
+    {
+      "js": "if (runtime.layout.name !== 'شروع داستان') runtime.goToLayout('شروع داستان'); return runtime.layout.name;"
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "until": "runtime.layout.name === 'شروع داستان'",
+      "timeout": 10
+    },
+    {
+      "until": "runtime.objects.مه_دود.getFirstInstance().opacity > 0.95",
+      "timeout": 40
+    },
+    {
+      "shot": "layout1-fog-full"
+    },
+    {
+      "wait": 1.6
+    },
+    {
+      "until": "runtime.layout.name === 'ادامه داستان'",
+      "timeout": 8
+    },
+    {
+      "wait": 0.1
+    },
+    {
+      "state": ["مه_دود"]
+    },
+    {
+      "shot": "layout2-fog-start"
+    },
+    {
+      "until": "runtime.globalVars.ماشین_پارک === true",
+      "timeout": 12
+    },
+    {
+      "shot": "layout2-car-parked"
+    },
+    {
+      "until": "runtime.globalVars.پیاده_شدند === true",
+      "timeout": 6
+    },
+    {
+      "wait": 0.4
+    },
+    {
+      "shot": "layout2-characters-exit"
+    }
+  ]
+}

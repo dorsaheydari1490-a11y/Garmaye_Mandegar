@@ -1,5 +1,790 @@
 {
 	"name": "ایونت شیت ادامه داستان",
-	"events": [],
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "ماشین_ورود",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 684112797833387
+		},
+		{
+			"eventType": "variable",
+			"name": "ماشین_پارک",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 515554853742844
+		},
+		{
+			"eventType": "variable",
+			"name": "پیاده_شدند",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 927916643710668
+		},
+		{
+			"eventType": "variable",
+			"name": "مه_محو",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 459666140941211
+		},
+		{
+			"eventType": "variable",
+			"name": "خروج_عقب",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 163594296836211
+		},
+		{
+			"eventType": "comment",
+			"text": "شروع لایوت با مه طوسی و ماشین بیرون از صفحه"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 402344403565571
+				}
+			],
+			"actions": [
+				{
+					"type": "comment",
+					"text": "مه طوسی اول کار صفحه را می‌پوشاند"
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "مه_دود",
+					"sid": 682000191684240,
+					"parameters": {
+						"opacity": "100"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "ماشین_تحقیقاتی",
+					"sid": 348263852216865,
+					"parameters": {
+						"x": "-700",
+						"y": "640"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "آذرین",
+					"sid": 692747674196903,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "فروزا",
+					"sid": 786313819428081,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-mirrored",
+					"objectClass": "آذرین",
+					"sid": 670091929913887,
+					"parameters": {
+						"state": "not-mirrored"
+					}
+				},
+				{
+					"id": "set-mirrored",
+					"objectClass": "فروزا",
+					"sid": 348372179556334,
+					"parameters": {
+						"state": "not-mirrored"
+					}
+				},
+				{
+					"type": "comment",
+					"text": "شخصیت‌ها روی لایه پشت ماشین می‌مانند تا پیاده شوند"
+				},
+				{
+					"id": "move-to-layer",
+					"objectClass": "آذرین",
+					"sid": 989503725118610,
+					"parameters": {
+						"layer": "\"پیاده_شدن\""
+					}
+				},
+				{
+					"id": "move-to-layer",
+					"objectClass": "فروزا",
+					"sid": 625208879822438,
+					"parameters": {
+						"layer": "\"پیاده_شدن\""
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 870109826316187,
+					"parameters": {
+						"seconds": "0.7",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 211346487860122,
+					"parameters": {
+						"variable": "ماشین_ورود",
+						"value": "true"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 324738873605830,
+					"parameters": {
+						"variable": "مه_محو",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 291918936249814
+		},
+		{
+			"eventType": "comment",
+			"text": "مه طوسی محو می‌شود تا حس شود ماشین از لایوت قبل آمده"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-opacity",
+					"objectClass": "مه_دود",
+					"sid": 569071104616060,
+					"parameters": {
+						"comparison": 4,
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 605285499967587,
+					"parameters": {
+						"variable": "مه_محو"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "مه_دود",
+					"sid": 703310048795950,
+					"parameters": {
+						"opacity": "max(0, Self.Opacity - 34 * dt)"
+					}
+				}
+			],
+			"sid": 316591239730761
+		},
+		{
+			"eventType": "comment",
+			"text": "ماشین از چپ وارد می‌شود و به سمت راست می‌رود"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 929542831993170,
+					"parameters": {
+						"variable": "ماشین_ورود"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "ماشین_تحقیقاتی",
+					"sid": 468166864946123,
+					"parameters": {
+						"x": "ماشین_تحقیقاتی.X + 240 * dt"
+					}
+				}
+			],
+			"sid": 154911221707317
+		},
+		{
+			"eventType": "comment",
+			"text": "هنگام حرکت ماشین دود از عقب بیرون می‌آید"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 337700321912440,
+					"parameters": {
+						"variable": "ماشین_ورود"
+					}
+				},
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 350955014885308,
+					"parameters": {
+						"interval-seconds": "0.1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 683723299482005,
+					"parameters": {
+						"object-to-create": "پف_دود",
+						"layer": "\"دود\"",
+						"x": "ماشین_تحقیقاتی.X - 500",
+						"y": "ماشین_تحقیقاتی.Y + 130",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-size",
+					"objectClass": "پف_دود",
+					"sid": 117541490828563,
+					"parameters": {
+						"width": "150",
+						"height": "100"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "پف_دود",
+					"sid": 481575421722494,
+					"parameters": {
+						"opacity": "72"
+					}
+				},
+				{
+					"id": "set-default-color",
+					"objectClass": "پف_دود",
+					"sid": 158733274451094,
+					"parameters": {
+						"color": "rgbEx(42, 42, 44)"
+					}
+				}
+			],
+			"sid": 752800511312604
+		},
+		{
+			"eventType": "comment",
+			"text": "هر پف دود بزرگ و محو می‌شود"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-opacity",
+					"objectClass": "پف_دود",
+					"sid": 889185316277136,
+					"parameters": {
+						"comparison": 4,
+						"opacity": "4"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "پف_دود",
+					"sid": 228105219604008,
+					"parameters": {
+						"x": "Self.X - 45 * dt"
+					}
+				},
+				{
+					"id": "set-y",
+					"objectClass": "پف_دود",
+					"sid": 343859431580979,
+					"parameters": {
+						"y": "Self.Y - 30 * dt"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "پف_دود",
+					"sid": 718013634177846,
+					"parameters": {
+						"width": "Self.Width + 130 * dt"
+					}
+				},
+				{
+					"id": "set-height",
+					"objectClass": "پف_دود",
+					"sid": 554995901420744,
+					"parameters": {
+						"height": "Self.Height + 90 * dt"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "پف_دود",
+					"sid": 922062961286248,
+					"parameters": {
+						"opacity": "Self.Opacity - 24 * dt"
+					}
+				}
+			],
+			"sid": 517650455766705
+		},
+		{
+			"eventType": "comment",
+			"text": "پف‌های محو دود حذف می‌شوند"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-opacity",
+					"objectClass": "پف_دود",
+					"sid": 853173098073587,
+					"parameters": {
+						"comparison": 3,
+						"opacity": "4"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "پف_دود",
+					"sid": 877136258376862
+				}
+			],
+			"sid": 850843251494952
+		},
+		{
+			"eventType": "comment",
+			"text": "ماشین می‌ایستد وقتی کل بدنه پیدا شد"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 298861501500278,
+					"parameters": {
+						"first-value": "ماشین_تحقیقاتی.BBoxLeft",
+						"comparison": 5,
+						"second-value": "6"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 643484499474919,
+					"parameters": {
+						"variable": "ماشین_ورود"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 266941767981150
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 911555705360481,
+					"parameters": {
+						"variable": "ماشین_ورود",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 471649830803743,
+					"parameters": {
+						"variable": "ماشین_پارک",
+						"value": "true"
+					}
+				},
+				{
+					"id": "set-x",
+					"objectClass": "ماشین_تحقیقاتی",
+					"sid": 283237649113170,
+					"parameters": {
+						"x": "ماشین_تحقیقاتی.X - ماشین_تحقیقاتی.BBoxLeft + 6"
+					}
+				},
+				{
+					"id": "destroy",
+					"objectClass": "پف_دود",
+					"sid": 114234140813560
+				}
+			],
+			"sid": 520667390121080
+		},
+		{
+			"eventType": "comment",
+			"text": "آذرین و فروزا کمی عقب‌تر پشت بدنه ماشین ظاهر می‌شوند"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 414416820177843,
+					"parameters": {
+						"variable": "ماشین_پارک"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 928887651687056
+				}
+			],
+			"actions": [
+				{
+					"type": "comment",
+					"text": "هر دو روی لایه پشت ماشین و پشت بدنه قرار می‌گیرند"
+				},
+				{
+					"id": "move-to-layer",
+					"objectClass": "فروزا",
+					"sid": 697655136852535,
+					"parameters": {
+						"layer": "\"پیاده_شدن\""
+					}
+				},
+				{
+					"id": "move-to-layer",
+					"objectClass": "آذرین",
+					"sid": 136971307472298,
+					"parameters": {
+						"layer": "\"پیاده_شدن\""
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "فروزا",
+					"sid": 235589328084402,
+					"parameters": {
+						"x": "ماشین_تحقیقاتی.BBoxRight - 560",
+						"y": "955"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "آذرین",
+					"sid": 504177601434935,
+					"parameters": {
+						"x": "فروزا.X + 260",
+						"y": "955"
+					}
+				},
+				{
+					"id": "set-mirrored",
+					"objectClass": "آذرین",
+					"sid": 574544106645147,
+					"parameters": {
+						"state": "not-mirrored"
+					}
+				},
+				{
+					"id": "set-mirrored",
+					"objectClass": "فروزا",
+					"sid": 201879493324582,
+					"parameters": {
+						"state": "not-mirrored"
+					}
+				},
+				{
+					"type": "comment",
+					"text": "هر دو رو به راست راه رفتن را شروع می‌کنند"
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "آذرین",
+					"sid": 667626776498770,
+					"parameters": {
+						"animation": "\"walk\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation-speed",
+					"objectClass": "آذرین",
+					"sid": 812303909664277,
+					"parameters": {
+						"speed": "8"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "فروزا",
+					"sid": 255645581200234,
+					"parameters": {
+						"animation": "\"walk\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation-speed",
+					"objectClass": "فروزا",
+					"sid": 332063912669114,
+					"parameters": {
+						"speed": "8"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "فروزا",
+					"sid": 561893678812521,
+					"parameters": {
+						"frame-number": "2"
+					}
+				},
+				{
+					"type": "comment",
+					"text": "هر دو دیده می‌شوند تا از پشت بدنه به راست بیرون بیایند"
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "آذرین",
+					"sid": 907829477700314,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "فروزا",
+					"sid": 124260223124089,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 286898430166602,
+					"parameters": {
+						"variable": "خروج_عقب",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 994355464174236
+		},
+		{
+			"eventType": "comment",
+			"text": "هر دو با سرعت یکنواخت از پشت بدنه به سمت راست قدم برمی‌دارند"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 994711060772233,
+					"parameters": {
+						"variable": "خروج_عقب"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "آذرین",
+					"sid": 623654187823048,
+					"parameters": {
+						"x": "آذرین.X + 90 * dt"
+					}
+				},
+				{
+					"id": "set-x",
+					"objectClass": "فروزا",
+					"sid": 137582464161098,
+					"parameters": {
+						"x": "آذرین.X - 260"
+					}
+				},
+				{
+					"id": "set-y",
+					"objectClass": "فروزا",
+					"sid": 478408423932565,
+					"parameters": {
+						"y": "آذرین.Y"
+					}
+				}
+			],
+			"sid": 462687310314007
+		},
+		{
+			"eventType": "comment",
+			"text": "وقتی از پشت بدنه پیدا شدند روی لایه پیاده شدن به راست ادامه می‌دهند"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 191784322430402,
+					"parameters": {
+						"variable": "خروج_عقب"
+					}
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 317330493775167,
+					"parameters": {
+						"first-value": "آذرین.BBoxLeft",
+						"comparison": 5,
+						"second-value": "ماشین_تحقیقاتی.BBoxRight - 40"
+					}
+				},
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 613984284776630
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 734678029401725,
+					"parameters": {
+						"variable": "خروج_عقب",
+						"value": "false"
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 431697738928081,
+					"parameters": {
+						"variable": "پیاده_شدند",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 214689448845507
+		},
+		{
+			"eventType": "comment",
+			"text": "آذرین تا آخر مسیر به سمت راست راه می‌رود"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 925859774973265,
+					"parameters": {
+						"variable": "پیاده_شدند"
+					}
+				},
+				{
+					"id": "compare-x",
+					"objectClass": "آذرین",
+					"sid": 978025696536598,
+					"parameters": {
+						"comparison": 2,
+						"x-co-ordinate": "2100"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "آذرین",
+					"sid": 297791125823423,
+					"parameters": {
+						"x": "آذرین.X + 90 * dt"
+					}
+				}
+			],
+			"sid": 745511473212116
+		},
+		{
+			"eventType": "comment",
+			"text": "فروزا با همان سرعت تا آخر مسیر راه می‌رود"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 872501108870673,
+					"parameters": {
+						"variable": "پیاده_شدند"
+					}
+				},
+				{
+					"id": "compare-x",
+					"objectClass": "فروزا",
+					"sid": 270815950477237,
+					"parameters": {
+						"comparison": 2,
+						"x-co-ordinate": "2100"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "فروزا",
+					"sid": 970373607913457,
+					"parameters": {
+						"x": "فروزا.X + 90 * dt"
+					}
+				},
+				{
+					"id": "set-y",
+					"objectClass": "فروزا",
+					"sid": 261446325193000,
+					"parameters": {
+						"y": "آذرین.Y"
+					}
+				}
+			],
+			"sid": 815569028077815
+		}
+	],
 	"sid": 123959268101913
 }

@@ -1,0 +1,62 @@
+{
+  "viewport": [1280, 720],
+  "steps": [
+    {
+      "js": "if (runtime.layout.name !== 'ادامه داستان') runtime.goToLayout('ادامه داستان'); return runtime.layout.name;"
+    },
+    {
+      "wait": 0.25
+    },
+    {
+      "until": "runtime.layout.name === 'ادامه داستان'",
+      "timeout": 8
+    },
+    {
+      "state": ["مه_دود", "ماشین_تحقیقاتی"]
+    },
+    {
+      "shot": "fog-held"
+    },
+    {
+      "until": "runtime.globalVars.مه_محو === true && runtime.objects.مه_دود.getFirstInstance().opacity < 0.55",
+      "timeout": 6
+    },
+    {
+      "shot": "fog-clearing-car"
+    },
+    {
+      "until": "runtime.globalVars.ماشین_پارک === true",
+      "timeout": 12
+    },
+    {
+      "js": "const c = runtime.objects.ماشین_تحقیقاتی.getFirstInstance(); return {x:c.x, left:c.getBoundingBox().left, right:c.getBoundingBox().right};"
+    },
+    {
+      "shot": "car-fully-visible"
+    },
+    {
+      "until": "runtime.globalVars.خروج_عقب === true && runtime.objects.آذرین.getFirstInstance().layer.name === 'پیاده_شدن'",
+      "timeout": 3
+    },
+    {
+      "shot": "hidden-behind-rear"
+    },
+    {
+      "until": "runtime.globalVars.پیاده_شدند === true",
+      "timeout": 5
+    },
+    {
+      "wait": 0.35
+    },
+    {
+      "shot": "exit-from-rear"
+    },
+    {
+      "until": "runtime.objects.آذرین.getFirstInstance().x > 1000",
+      "timeout": 20
+    },
+    {
+      "shot": "walk-right"
+    }
+  ]
+}
